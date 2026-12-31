@@ -162,6 +162,12 @@ The selected ResNet50 Fine-Tuned model was tested on five external images.
 
 The external images were sourced from [Wikimedia Commons](https://commons.wikimedia.org/wiki/Main_Page).
 
+## Project Links
+
+- **GitHub Repository:** [Bird Species Classification – GitHub](https://github.com/dima-medhat/Bird-Species-Classification-Deep-Learning)
+- **Google Colab Notebook:** [Open Project Notebook in Google Colab](https://colab.research.google.com/drive/1ih_hNwbTRa8TCNvKOek7iKBgrGNtDmQk?usp=sharing)
+- **Google Drive Folder:** [Project Files, Model Weights, Checkpoints, Evaluation Results, and Dataset Images](https://drive.google.com/drive/folders/1A5MUoyuj0wmr-dOUZPw0Ya4QglNBjEWV?usp=sharing)
+
 ## Challenges and Limitations
 
 - Similar-looking bird species make fine-grained classification challenging.
