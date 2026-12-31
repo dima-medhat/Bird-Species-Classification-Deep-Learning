@@ -77,8 +77,6 @@ Seven model experiments were developed:
 5. Download the CUB-200-2011 dataset and place it in the path expected by the notebook.
 6. Run the notebook cells in order.
 
-## Loading a Saved Model
-
 
 
 ## Loading a Saved Model
@@ -88,6 +86,7 @@ A saved Keras model can be loaded using:
 ```python
 from tensorflow.keras.models import load_model
 
+# Load the trained model
 model = load_model("path/to/saved_model.keras")
 ```
 
@@ -97,14 +96,23 @@ To make a prediction, prepare an image using the same image size and preprocessi
 # image_batch should contain the preprocessed image
 # and have a batch dimension.
 
+# Get prediction scores for the image
 predictions = model.predict(image_batch)
 
+# Find the index of the class with the highest prediction score
 predicted_class_index = predictions[0].argmax()
 
-print("Predicted class index:", predicted_class_index)
+# Convert the predicted index into the bird species name
+predicted_class = class_names[predicted_class_index]
+
+# Display the predicted bird species
+print("Predicted Bird:", predicted_class)
 ```
 
-Use the class-name list from the notebook to convert the predicted index into the bird species name. For ResNet50, use the same preprocessing pipeline used during training.
+**Note:** `argmax()` finds the index of the highest prediction score, while `class_names` uses that index to retrieve the corresponding bird species name.
+
+For ResNet50, use the same preprocessing pipeline used during training.
+
 
 ## External Images
 
