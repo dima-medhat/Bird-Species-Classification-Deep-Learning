@@ -1,7 +1,7 @@
 
-# Bird Species Classification
+# Bird Species Classification Using Deep Learning
 
-A deep learning project for classifying **30 bird species** using the CUB-200-2011 dataset. This project compares CNN models trained from scratch with ResNet50 transfer-learning models.
+A deep learning project for classifying **30 bird species** using a subset of the CUB-200-2011 dataset. Seven models were developed and compared, including five CNNs trained from scratch and two ResNet50 transfer-learning models.
 
 ## Dataset
 
@@ -11,6 +11,9 @@ A deep learning project for classifying **30 bird species** using the CUB-200-20
 - **Training images:** 720
 - **Validation images:** 180
 - **Test images:** 801
+- **Image size:** 224 × 224 pixels
+
+The training and validation sets were created from the official training data. The official test set was kept separate for final evaluation.
 
 ## Technologies and Libraries
 
@@ -18,15 +21,13 @@ A deep learning project for classifying **30 bird species** using the CUB-200-20
 |---|---|
 | Python | Main programming language |
 | TensorFlow | Deep learning framework |
-| Keras | Building, training, and loading CNN and ResNet50 models |
-| NumPy | Numerical operations and array manipulation |
-| Pillow (PIL) | Opening, resizing, and processing images |
-| Matplotlib | Plotting training curves and evaluation results |
-| Scikit-learn | Classification metrics, confusion matrices, and data splitting |
+| Keras | Building, training, and loading models |
+| NumPy | Numerical operations and array processing |
+| Pillow (PIL) | Loading and processing images |
+| Matplotlib | Visualizing training curves and results |
+| Scikit-learn | Data splitting and evaluation metrics |
 | Jupyter Notebook | Developing and running experiments |
-| Google Colab | Cloud-based notebook environment |
-
-**Additional tools:** Google Drive for storing and accessing project files and datasets, if used.
+| Google Colab | Cloud-based development and GPU training |
 
 ## Models
 
@@ -42,7 +43,7 @@ Seven model experiments were developed:
 
 ## Validation Results
 
-| Model | Accuracy | Precision | Recall | F1-score |
+| Model | Accuracy | Macro Precision | Macro Recall | Macro F1 |
 |---|---:|---:|---:|---:|
 | CNN Baseline V1 | 17.22% | 15.49% | 17.22% | 15.00% |
 | Augmented CNN V1 | 23.33% | 18.76% | 23.33% | 19.82% |
@@ -54,32 +55,55 @@ Seven model experiments were developed:
 
 ## Test Results
 
-| Model | Accuracy | Precision | Recall | F1-score |
-|---|---:|---:|---:|---:|
-| ResNet50 Fine-Tuned | **66.04%** | 66.76% | 67.73% | **65.64%** |
-| ResNet50 Frozen | 63.30% | 62.47% | 64.80% | 62.29% |
-| Augmented Baseline V2.2 | 30.09% | 30.23% | 30.12% | 28.46% |
-| Augmented CNN V2 | 24.22% | 24.61% | 25.56% | 23.40% |
-| Augmented CNN V1 | 23.85% | 24.07% | 24.58% | 20.87% |
-| CNN Baseline V2 | 21.97% | 23.51% | 22.60% | 21.82% |
-| CNN Baseline V1 | 20.85% | 22.73% | 20.92% | 20.01% |
+| Model | Accuracy | Macro Precision | Macro Recall | Macro F1 | Weighted F1 |
+|---|---:|---:|---:|---:|---:|
+| ResNet50 Fine-Tuned | **66.04%** | 66.76% | 67.73% | **65.64%** | 64.26% |
+| ResNet50 Frozen | 63.30% | 62.47% | 64.80% | 62.29% | 61.16% |
+| Augmented Baseline V2.2 | 30.09% | 30.23% | 30.12% | 28.46% | 28.71% |
+| Augmented CNN V2 | 24.22% | 24.61% | 25.56% | 23.40% | 22.39% |
+| Augmented CNN V1 | 23.85% | 24.07% | 24.58% | 20.87% | 20.69% |
+| CNN Baseline V2 | 21.97% | 23.51% | 22.60% | 21.82% | 21.82% |
+| CNN Baseline V1 | 20.85% | 22.73% | 20.92% | 20.01% | 20.00% |
 
-**Best-performing model:** ResNet50 Fine-Tuned, achieving 66.04% test accuracy.
+**Best-performing model:** ResNet50 Fine-Tuned, achieving 66.04% test accuracy and 65.64% macro F1-score.
 
+## Repository Structure
 
+```text
+Bird-Species-Classification-Deep-Learning/
+│
+├── Evaluation/
+│   ├── Augmented_CNN_Baseline_V1/
+│   ├── Augmented_CNN_Baseline_V2/
+│   ├── Augmented_CNN_Baseline_V2.2/
+│   ├── CNN_Baseline_V1/
+│   ├── CNN_Baseline_V2/
+│   ├── ResNet_Fine_Tuned/
+│   └── ResNet_Frozen/
+│
+├── External_images/
+│
+├── Project_Notebook.ipynb
+└── README.md
+```
+
+The notebook filename above is illustrative; keep your actual uploaded notebook filename when using this structure.
 
 ## How to Run
 
 1. Clone or download this repository.
-2. Open the notebook using Google Colab or Jupyter Notebook.
+2. Open the project notebook using Google Colab or Jupyter Notebook.
 3. Select a GPU runtime for faster training (recommended).
-4. Install the required libraries if needed.
+4. Install the required libraries if needed:
+
+```bash
+pip install tensorflow numpy pillow matplotlib scikit-learn
+```
+
 5. Download the CUB-200-2011 dataset and place it in the path expected by the notebook.
 6. Run the notebook cells in order.
 
-
-
-## Loading a Saved Model
+## Loading and Using a Saved Model
 
 A saved Keras model can be loaded using:
 
@@ -96,38 +120,43 @@ To make a prediction, prepare an image using the same image size and preprocessi
 # image_batch should contain the preprocessed image
 # and have a batch dimension.
 
-# Get prediction scores for the image
+# Get prediction scores
 predictions = model.predict(image_batch)
 
-# Find the index of the class with the highest prediction score
+# Find the index of the highest prediction score
 predicted_class_index = predictions[0].argmax()
 
-# Convert the predicted index into the bird species name
+# Convert the index into the bird species name
 predicted_class = class_names[predicted_class_index]
 
 # Display the predicted bird species
 print("Predicted Bird:", predicted_class)
 ```
 
-**Note:** `argmax()` finds the index of the highest prediction score, while `class_names` uses that index to retrieve the corresponding bird species name.
+**Note:** `argmax()` finds the index of the highest prediction score, while `class_names` uses that index to retrieve the corresponding bird species name. For ResNet50, use its ImageNet preprocessing pipeline.
 
-For ResNet50, use the same preprocessing pipeline used during training.
+## External Image Evaluation
 
+The selected ResNet50 Fine-Tuned model was tested on five external images.
 
-## External Images
+- Correct predictions: 2
+- Incorrect predictions: 3
+- Accuracy: 40%
 
-Five external images were used to test the best model. The images were sourced from [Wikimedia Commons](https://commons.wikimedia.org/wiki/Main_Page).
+The images were sourced from [Wikimedia Commons](https://commons.wikimedia.org/wiki/Main_Page).
 
-Individual image-page links, creator names, and licence information should be added for complete attribution.
+## Challenges and Limitations
 
-## Limitations
+- Similar-looking bird species make fine-grained classification challenging.
+- Complex backgrounds, lighting, and different bird poses can affect predictions.
+- The training dataset is limited.
+- The validation set contains only six images per species.
+- ImageNet pretraining may involve overlap with images in the CUB dataset.
+- Only five external images were used for additional evaluation.
 
-- Some bird species have very similar visual features, making fine-grained classification challenging.
-- Complex backgrounds, such as trees, water, and people, may affect model predictions.
-- The dataset is limited, and the validation set is relatively small.
-- ResNet50 uses ImageNet pretrained weights, so possible overlap between ImageNet and CUB images is a limitation.
-- The external image evaluation included only five images.
+## References
 
-## Project Report
+- [CUB-200-2011 Dataset](https://www.vision.caltech.edu/datasets/cub_200_2011/)
+- [ResNet50 – TensorFlow Documentation](https://www.tensorflow.org/api_docs/python/tf/keras/applications/ResNet50)
+- [Wikimedia Commons](https://commons.wikimedia.org/wiki/Main_Page)
 
-See **Bird Species Classification Report.pdf** for the full project explanation, experiments, and evaluation.
