@@ -13,7 +13,7 @@ A deep learning project for classifying **30 bird species** using a subset of th
 - **Test images:** 801
 - **Image size:** 224 × 224 pixels
 
-The training and validation sets were created from the official training data. The official test set was kept separate for final evaluation.
+The training and validation sets were created from the official training data using an 80/20 stratified split with random seed 42. The official test set was kept separate for final evaluation.
 
 ## Technologies and Libraries
 
@@ -23,7 +23,7 @@ The training and validation sets were created from the official training data. T
 | TensorFlow | Deep learning framework |
 | Keras | Building, training, and loading models |
 | NumPy | Numerical operations and array processing |
-| Pillow (PIL) | Loading and processing images |
+| Pillow (PIL) | Loading, resizing, and processing images |
 | Matplotlib | Visualizing training curves and results |
 | Scikit-learn | Data splitting and evaluation metrics |
 | Jupyter Notebook | Developing and running experiments |
@@ -40,6 +40,8 @@ Seven model experiments were developed:
 5. Augmented Baseline V2.2
 6. ResNet50 Frozen
 7. ResNet50 Fine-Tuned
+
+The five CNN models were trained from scratch. The two ResNet50 models used ImageNet-pretrained weights, with one frozen backbone and one fine-tuned convolutional stage.
 
 ## Validation Results
 
@@ -83,11 +85,9 @@ Bird-Species-Classification-Deep-Learning/
 │
 ├── External_images/
 │
-├── Project_Notebook.ipynb
+├── CUB_200_2011_Project_Bird_Species_Classification.ipynb
 └── README.md
 ```
-
-The notebook filename above is illustrative; keep your actual uploaded notebook filename when using this structure.
 
 ## How to Run
 
@@ -103,9 +103,21 @@ pip install tensorflow numpy pillow matplotlib scikit-learn
 5. Download the CUB-200-2011 dataset and place it in the path expected by the notebook.
 6. Run the notebook cells in order.
 
+## Project Files and Resources
+
+The complete project resources are available in Google Drive, including:
+
+- **Model Weights and Checkpoints:** Saved weights and checkpoints for all seven trained models.
+- **Evaluation Results:** Validation and test results, evaluation metrics, confusion matrices, and other model evaluation outputs.
+- **Dataset Images:** Original and resized images for the 30 selected bird species.
+- **External Images:** Five additional images used to test the final model.
+- **Dataset Metadata:** Supporting metadata and information related to the dataset.
+
+**Google Drive:** [Access All Project Files and Resources](https://drive.google.com/drive/folders/1A5MUoyuj0wmr-dOUZPw0Ya4QglNBjEWV?usp=sharing)
+
 ## Loading and Using a Saved Model
 
-A saved Keras model can be loaded using:
+After downloading a saved Keras model, it can be loaded using:
 
 ```python
 from tensorflow.keras.models import load_model
@@ -133,7 +145,12 @@ predicted_class = class_names[predicted_class_index]
 print("Predicted Bird:", predicted_class)
 ```
 
-**Note:** `argmax()` finds the index of the highest prediction score, while `class_names` uses that index to retrieve the corresponding bird species name. For ResNet50, use its ImageNet preprocessing pipeline.
+**Explanation:**
+- `model.predict()` generates prediction scores for the input image.
+- `argmax()` finds the index of the highest prediction score.
+- `class_names` converts that index into the corresponding bird species name.
+
+**Note:** The input image must follow the same preprocessing pipeline used during training. ResNet50 uses its ImageNet preprocessing pipeline, while the CNN models use their own standardization.
 
 ## External Image Evaluation
 
@@ -143,20 +160,20 @@ The selected ResNet50 Fine-Tuned model was tested on five external images.
 - Incorrect predictions: 3
 - Accuracy: 40%
 
-The images were sourced from [Wikimedia Commons](https://commons.wikimedia.org/wiki/Main_Page).
+The external images were sourced from [Wikimedia Commons](https://commons.wikimedia.org/wiki/Main_Page).
 
 ## Challenges and Limitations
 
 - Similar-looking bird species make fine-grained classification challenging.
 - Complex backgrounds, lighting, and different bird poses can affect predictions.
-- The training dataset is limited.
+- The training dataset is limited, with 720 training images across 30 species.
 - The validation set contains only six images per species.
 - ImageNet pretraining may involve overlap with images in the CUB dataset.
 - Only five external images were used for additional evaluation.
 
 ## References
 
-- [CUB-200-2011 Dataset](https://www.vision.caltech.edu/datasets/cub_200_2011/)
-- [ResNet50 – TensorFlow Documentation](https://www.tensorflow.org/api_docs/python/tf/keras/applications/ResNet50)
-- [Wikimedia Commons](https://commons.wikimedia.org/wiki/Main_Page)
+1. [CUB-200-2011 Dataset](https://www.vision.caltech.edu/datasets/cub_200_2011/)
+2. [ResNet50 – TensorFlow Documentation](https://www.tensorflow.org/api_docs/python/tf/keras/applications/ResNet50)
+3. [Wikimedia Commons](https://commons.wikimedia.org/wiki/Main_Page)
 
